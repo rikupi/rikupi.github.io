@@ -89,7 +89,7 @@ a[href="#"]:hover {
 
 /* Main Content */
 .container {
-    max-width: 1200px;
+    max-width: 1480px;
     margin: 0 auto;
     padding: 6rem 2rem 2rem;
 }
@@ -167,8 +167,8 @@ header h1 {
 /* Flyer Gallery */
 .flyer-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
     margin-top: 2rem;
 }
 
@@ -255,6 +255,12 @@ footer p {
 }
 
 /* Mobile Responsive */
+@media (max-width: 1100px) {
+    .flyer-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     body {
         font-size: clamp(0.9rem, 1.3vw, 1rem);
