@@ -10,43 +10,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 <title>RIKUPI.com | RIKUPI-X</title>
 </head>
 
 <body>
-    <!-- Navigation Menu -->
-    <nav class="nav-menu">
-        <ul>
-            <li><a href="#links">Links</a></li>
-            <li><a href="#flyer">Flyer</a></li>
-            <li><a href="#dj">DJ</a></li>
-            <li><a href="#vj">VJ</a></li>
-            <li><a href="#camera">CAMERA</a></li>
-        </ul>
+    <!-- サイト内ナビ: 作品カテゴリーだけを置く（外部リンクとは役割を分ける） -->
+    <nav class="nav-menu" aria-label="セクション">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="#flyer">Flyer</a></li>
+                <li><a href="#dj">DJ</a></li>
+                <li><a href="#vj">VJ</a></li>
+                <li><a href="#camera">Camera</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <div class="container">
-        <header>
-            <h1>RIKUPI.com</h1>
-            <p>Cosenseに雑記あり。<br>リンクされている画像はアーカイブが閲覧できます。</p>
-        </header>
-
-        <!-- Links Section -->
-        <section id="links" class="section">
-            <h2>Links</h2>
-            <p>何かございましたらDM等でご連絡下さい</p>
-            <div class="links-grid">
-                <a href="https://x.com/rikupi_vrc" class="link-item">X (Twitter)</a>
-                <a href="https://scrapbox.io/rikupi/" class="link-item">Cosense</a>
-                <a href="https://github.com/rikupi" class="link-item">GitHub</a>
-                <a href="https://soundcloud.com/rikupi" class="link-item">SoundCloud</a>
-                <a href="https://vrchat.com/home/user/usr_9bcd65c8-421d-4c31-9c01-2ea938c1e7c8" class="link-item">VRChat</a>
-                <a href="https://function-draw.com" class="link-item">function-draw.com</a>
-                <a href="https://github.com/rikupi/akai-midimix-checker" class="link-item">AKAI MIDIMIX Checker</a>
+    <div class="container" id="top">
+        <header class="hero">
+            <div class="hero-intro">
+                <h1>RIKUPI.com</h1>
+                <p>Cosenseに雑記あり。<br>リンクされている画像はアーカイブが閲覧できます。</p>
+                <p class="hero-note">何かございましたらDM等でご連絡下さい</p>
             </div>
-        </section>
+
+            <!-- 外部リンク集: 装飾を付けず、名前とURLを並べた文字だけのリスト -->
+            <section id="links" class="link-hub" aria-labelledby="links-title">
+                <h2 id="links-title" class="visually-hidden">Links</h2>
+
+                <ul class="link-list">
+                    <li><a href="https://x.com/rikupi_vrc" class="link-row"><span class="link-name">X (Twitter)</span><span class="link-meta">@rikupi_vrc</span></a></li>
+                    <li><a href="https://scrapbox.io/rikupi/" class="link-row"><span class="link-name">Cosense</span><span class="link-meta">scrapbox.io/rikupi</span></a></li>
+                    <li><a href="https://github.com/rikupi" class="link-row"><span class="link-name">GitHub</span><span class="link-meta">github.com/rikupi</span></a></li>
+                    <li><a href="https://soundcloud.com/rikupi" class="link-row"><span class="link-name">SoundCloud</span><span class="link-meta">soundcloud.com/rikupi</span></a></li>
+                    <li><a href="https://vrchat.com/home/user/usr_9bcd65c8-421d-4c31-9c01-2ea938c1e7c8" class="link-row"><span class="link-name">VRChat</span><span class="link-meta">vrchat.com</span></a></li>
+                    <li><a href="https://function-draw.com" class="link-row"><span class="link-name">function-draw.com</span></a></li>
+                    <li><a href="https://github.com/rikupi/akai-midimix-checker" class="link-row"><span class="link-name">AKAI MIDIMIX Checker</span><span class="link-meta">GitHub</span></a></li>
+                </ul>
+            </section>
+        </header>
 
         <!-- Flyer Section -->
         <section id="flyer" class="section">
@@ -309,6 +313,22 @@
                 }
             });
         });
+
+        // 現在地表示: 画面内にあるセクションに対応するナビ項目へ aria-current を付ける
+        const navLinks = document.querySelectorAll('.nav-menu ul a');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === '#' + entry.target.id) {
+                        link.setAttribute('aria-current', 'true');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('section.section[id]').forEach(s => observer.observe(s));
     </script>
     
     <!-- Google tag (gtag.js) -->
